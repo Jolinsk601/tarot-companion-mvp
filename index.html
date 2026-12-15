@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星语灵犀 · AI × 塔罗陪玩双边商业闭环原型</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 顶部全局栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🔮</div>
+      <div>
+        <div class="brand-title">星语灵犀 · AI 塔罗陪玩双端闭环 MVP</div>
+        <div class="brand-sub">语聊陪玩生态 · 老板端情绪消费 × 陪玩师全流程 AI Copilot</div>
+      </div>
+    </div>
+
+    <nav class="global-tabs">
+      <button class="global-tab" data-view="view-blueprint">01 业务闭环全景大纲</button>
+      <button class="global-tab active" data-view="view-stage">02 双端同屏实战工作台</button>
+      <button class="global-tab" data-view="view-architect">03 AI 架构透视 (Prompt/RAG/Eval)</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="persona-select-wrap">
+        <span>当前演示老板：</span>
+        <select id="bossSelector" class="persona-select"></select>
+      </div>
+      <button class="api-btn" id="openApiModalBtn">
+        <span class="status-dot" id="apiStatusDot"></span>
+        <span id="apiStatusLabel">AI 引擎就绪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 视图 01：业务闭环全景大纲 ==================== -->
+  <section id="view-blueprint" class="view-section">
+    <div class="blueprint-hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="tag tag-gold">核心命题切入：情感/运势塔罗牌</span>
+          <h2 style="font-size:21px;margin:6px 0 4px;">用 AI 打通「老板低门槛破冰 → 小白陪玩师高水准接单促单 → 平台资产沉淀复购」全链路</h2>
+          <p style="font-size:13px;color:var(--text-muted);">点击下方任一闭环阶段卡片，可直接联动跳转至对应双端实战交互界面演示。</p>
+        </div>
+        <button class="btn btn-gold" onclick="App.switchGlobalView('view-stage')">立即进入双端联动演示 →</button>
+      </div>
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-stage-card">
+        <div>
+          <span class="tag tag-purple">阶段 01 · 服务前</span>
+          <h3 style="font-size:16px;margin:8px 0 4px;">引流蓄水与智能破冰</h3>
+          <p style="font-size:12px;color:var(--text-muted);">解决老板“不知找谁算、不好意思开口”与陪玩师“硬推销被无视”的痛点。</p>
+          <div class="role-lane">
+            <strong style="color:var(--pink);">👑 老板视角：</strong>在「我的 AI 树洞」聊近期困惑或抽每日签 → 动态点亮<strong>立体人格画像</strong> → 卡点获推高契合塔罗陪玩师/主题语音厅。
+          </div>
+          <div class="role-lane">
+            <strong style="color:var(--gold);">🎧 陪玩师 AI 辅助：</strong>近 7 日活跃池筛选 + 核心问题相似度匹配 → <strong>AI 代写“星象赠签式”高情商破冰话术</strong>轻量滴滴老板。
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" style="margin-top:12px;" onclick="App.runStoryboard(1)">演练此环节：AI初筛 & 智能滴滴</button>
+      </div>
+
+      <div class="flow-stage-card" style="border-color:var(--border-gold);">
+        <div>
+          <span class="tag tag-gold">阶段 02 · 服务中 (核心交付)</span>
+          <h3 style="font-size:16px;margin:8px 0 4px;">双端同屏占卜与实时促单</h3>
+          <p style="font-size:12px;color:var(--text-muted);">解决普通陪玩师“背不下78张牌、临场卡壳破功、不会引导加钟打赏”的痛点。</p>
+          <div class="role-lane">
+            <strong style="color:var(--pink);">👑 老板视角：</strong>1v1 连麦亲手洗牌、翻开经典三牌阵（极强仪式感）；情绪峰值处打赏礼物解锁<strong>第 4 张【对方潜意识底牌】</strong>。
+          </div>
+          <div class="role-lane">
+            <strong style="color:var(--gold);">🎧 陪玩师 AI 辅助：</strong>接单前 10 秒速览百字记忆与雷区；翻牌瞬间 <strong>AI 实时提词器秒出「冷读共情 + 白话解牌 + 悬念促单钩子」</strong>。
+          </div>
+        </div>
+        <button class="btn btn-gold btn-block" style="margin-top:12px;" onclick="App.runStoryboard(2)">演练此环节：同屏抽牌 & AI提词</button>
+      </div>
+
+      <div class="flow-stage-card">
+        <div>
+          <span class="tag tag-purple">阶段 03 · 服务后</span>
+          <h3 style="font-size:16px;margin:8px 0 4px;">记忆档案与个人方法论沉淀</h3>
+          <p style="font-size:12px;color:var(--text-muted);">解决“聊完就忘、手写笔记累”与塔罗师“缺乏体系化自我复盘、个人流派难成型”的痛点。</p>
+          <div class="role-lane">
+            <strong style="color:var(--pink);">👑 老板视角：</strong>自动获得专属<strong>【塔罗灵魂签文小结卡】</strong>沉淀进个人档案夹，建立情感羁绊与长期陪伴感。
+          </div>
+          <div class="role-lane">
+            <strong style="color:var(--gold);">🎧 陪玩师 AI 辅助：</strong>AI 自动更新<strong>100字客户档案（核心痛点/反馈态度/付费意愿）</strong>；自动复盘案例提炼为<strong>达人个人专属心法库</strong>。
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" style="margin-top:12px;" onclick="App.runStoryboard(4)">演练此环节：结单归档 & 心法复盘</button>
+      </div>
+
+      <div class="flow-stage-card">
+        <div>
+          <span class="tag tag-emerald">阶段 04 · 复购飞轮</span>
+          <h3 style="font-size:16px;margin:8px 0 4px;">关键小事件追踪与回访</h3>
+          <p style="font-size:12px;color:var(--text-muted);">把低频算卦变成“连续剧式专属情绪陪伴”，激活高净值老板高频复购。</p>
+          <div class="role-lane">
+            <strong style="color:var(--pink);">👑 老板视角：</strong>在自己随口提过的重要日子（如“周四前女友拿东西”次日），收到陪玩师惦记与关怀，惊喜复购。
+          </div>
+          <div class="role-lane">
+            <strong style="color:var(--gold);">🎧 陪玩师 AI 辅助：</strong>智能待办聚合<strong>今日排班（几点/共识/重点）+ 聊天小事件提醒 + 建议回访</strong>，一键拟稿触达老板消息中心。
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" style="margin-top:12px;" onclick="App.jumpToTodos()">查看智能待办与小事件回访</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="section-title"><span style="color:var(--gold);">🏢 平台经营视角（业务负责人核心价值）</span></div>
+        <p style="font-size:12.5px;color:var(--text-muted);">• <strong>供给侧急速扩容</strong>：让普通语聊陪玩师快速上手承接高毛利塔罗情绪单，降低培养门槛。<br>• <strong>尊重达人安全感的产品设计</strong>：达人端定位为「🔒 仅本人可见的个人专属心法复盘库」（消除塔罗师怕资料外泄的防备心），提高工具使用粘性与生态留存。</p>
+      </div>
+      <div class="card">
+        <div class="section-title"><span style="color:var(--pink);">👑 老板（付费玩家）视角核心体验闭环</span></div>
+        <p style="font-size:12.5px;color:var(--text-muted);">• <strong>零压力破冰</strong>：每日签/灵犀 AI 树洞先接住深夜情绪，再丝滑导流真人连麦。<br>• <strong>越用越懂我</strong>：静态星座 MBTI 底色 + 动态对话生长出的立体人格画像 + 灵魂签文收藏夹。</p>
+      </div>
+      <div class="card">
+        <div class="section-title"><span style="color:var(--cyan);">🧠 AI 技术落地优势（RAG + Memory + Eval）</span></div>
+        <p style="font-size:12.5px;color:var(--text-muted);">• <strong>多维元数据塔罗 RAG</strong>：按牌名×正逆位×问题域×心理原型精准命中，拒绝通用大模型胡编鸡汤。<br>• <strong>去“AI 爹味”口播化</strong>：强约束呼吸感短句与合规红线拦截（防宿命恐吓/防窥私越界）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 02：双端同屏实战工作台 ==================== -->
+  <section id="view-stage" class="view-section active">
+    <!-- 线上面试一键演示引导条 -->
+    <div class="storyboard-bar">
+      <div class="storyboard-label">🎬 面试共享屏幕一键演示剧本（也可在下方双端自由点击交互）：</div>
+      <div class="storyboard-steps">
+        <button class="step-pill" onclick="App.runStoryboard(1)">① 老板AI倾诉 → 画像生长 & 陪玩师滴滴破冰</button>
+        <button class="step-pill" onclick="App.runStoryboard(2)">② 老板同屏抽3张牌 → 陪玩师秒出AI口播提词</button>
+        <button class="step-pill" onclick="App.runStoryboard(3)">③ 老板打赏水晶球 → 解锁第4张底牌促单</button>
+        <button class="step-pill" onclick="App.runStoryboard(4)">④ 结单沉淀100字档案 → 生成回访待办 & 提炼个人方法论</button>
+      </div>
+    </div>
+
+    <div class="dual-stage">
+      <!-- ========== 左屏：老板视角（付费玩家手机 App） ========== -->
+      <div>
+        <div class="phone-header-badge">📱 老板视角（购买塔罗服务的付费玩家 C 端）</div>
+        <div class="phone-shell">
+          <div class="phone-screen">
+            <div class="phone-statusbar">
+              <span>21:42</span>
+              <div class="phone-notch"></div>
+              <span id="phoneBossBadge">VIP 5</span>
+            </div>
+
+            <div class="phone-body">
+              <!-- 手机 Tab 1: 探索与同步塔罗牌桌 (可能感兴趣的事 + 核心牌桌) -->
+              <div id="p-tab-explore" class="phone-tab-page active">
+                <div class="card" style="padding:10px 12px;background:linear-gradient(135deg,rgba(168,85,247,0.22),rgba(56,189,248,0.12));">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                      <span class="tag tag-gold" style="margin:0;">今日个人星语签</span>
+                      <div id="dailyTipBanner" style="font-size:11.5px;margin-top:5px;color:#e2e8f0;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 核心双端同步塔罗牌桌 -->
+                <div class="card card-gold" id="bossTarotTable">
+                  <div class="section-title">
+                    <span>🔮 1v1 私密连麦 · 同步塔罗牌桌</span>
+                    <span class="tag tag-emerald">麦上：塔罗师·星月</span>
+                  </div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">选择你此刻想测算的困惑方向：</div>
+                  <div class="topic-pills" id="topicPills">
+                    <span class="topic-pill active" data-topic="情感复合 / 前任潜意识想法">💔 断联复合</span>
+                    <span class="topic-pill" data-topic="暧昧推进 / 对方真心测试">💞 暧昧真心</span>
+                    <span class="topic-pill" data-topic="事业跳槽 / 财运破局契机">🚀 事业跳槽</span>
+                    <span class="topic-pill" data-topic="今晚开黑气运 / 玄学上分加持">🎮 开黑气运</span>
+                  </div>
+
+                  <!-- 三牌阵卡槽 -->
+                  <div class="tarot-slots" id="bossCardSlots"></div>
+
+                  <button class="btn btn-gold btn-block" id="drawCardsBtn">✨ 净手洗牌 · 凭直觉抽取 3 张牌</button>
+
+                  <!-- 第4张潜意识底牌商业化解锁区 -->
+                  <div class="fourth-card-box" id="fourthCardBox" style="display:none;">
+                    <div id="fourthCardInfo" style="flex:1;">
+                      <div style="font-size:12px;font-weight:700;color:#fbcfe8;">🔒 第 4 张：对方潜意识真实底牌</div>
+                      <div style="font-size:11px;color:var(--text-muted);">明牌看局势，底牌看真心 · 打赏星愿水晶球即可揭晓</div>
+                    </div>
+                    <button class="btn btn-purple" id="unlockFourthBtn" style="white-space:nowrap;padding:7px 11px;font-size:11.5px;">💎 打赏解锁(¥52)</button>
+                  </div>
+                </div>
+
+                <!-- 可能感兴趣的事：塔罗语音厅 & 趣味轻测流 -->
+                <div style="font-size:12px;font-weight:700;margin:10px 0 6px;color:var(--text-muted);">✨ 你可能感兴趣的直播厅与轻测</div>
+                <div id="discoverFeedList"></div>
+              </div>
+
+              <!-- 手机 Tab 2: 我的 AI 入口 (灵犀树洞 + 动态立体画像 + 真人导流) -->
+              <div id="p-tab-ai" class="phone-tab-page">
+                <div class="card card-gold">
+                  <div class="section-title">
+                    <span>🧬 AI 凝练的立体个人画像</span>
+                    <span style="font-size:10.5px;color:var(--gold);">随倾诉实时生长</span>
+                  </div>
+                  <div id="aiTabPersonaTags"></div>
+                  <div id="aiTabMicroTip" style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border-subtle);font-size:11.5px;color:#cbd5e1;"></div>
+                </div>
+
+                <div class="card">
+                  <div class="section-title"><span>🌙 我的 AI 灵犀树洞（24h 倾听 & 派单导引）</span></div>
+                  <div class="chat-stream" id="bossAiStream"></div>
+
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+                    <button class="topic-pill" onclick="App.quickFillTreehole('断联12天的前女友昨晚突然赞了我朋友圈，她到底怎么想的？')">💬 预设：前任点赞困惑</button>
+                    <button class="topic-pill" onclick="App.quickFillTreehole('手里有两个工作Offer很纠结，最近熬夜压力特别大')">💬 预设：跳槽焦虑</button>
+                  </div>
+
+                  <div class="input-row">
+                    <input id="bossAiInput" class="text-input" placeholder="聊聊近期的疑惑或感受..." />
+                    <button class="btn btn-purple" id="bossAiSendBtn">倾诉</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 手机 Tab 3: 消息中心 (多会话聚合页 + 具体对话框) -->
+              <div id="p-tab-msg" class="phone-tab-page">
+                <div id="msgListView">
+                  <div class="section-title">
+                    <span>💬 消息中心（私密对话聚合）</span>
+                    <span style="font-size:11px;color:var(--text-muted);">点击进入对话</span>
+                  </div>
+                  <div id="chatThreadList"></div>
+                </div>
+
+                <div id="msgDetailView" style="display:none;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                    <button class="btn btn-ghost" style="padding:4px 9px;font-size:11.5px;" onclick="App.backToChatList()">← 返回列表</button>
+                    <strong id="activeChatTitle" style="font-size:13px;"></strong>
+                    <button class="btn btn-gold" style="padding:4px 9px;font-size:11px;" onclick="App.switchPhoneTab('p-tab-explore')">🔮 去牌桌</button>
+                  </div>
+                  <div class="card">
+                    <div class="chat-stream" id="privateChatMessages" style="max-height:420px;"></div>
+                    <div class="input-row">
+                      <input id="privateChatInput" class="text-input" placeholder="回复陪玩师..." />
+                      <button class="btn btn-gold" onclick="App.bossSendPrivateMsg()">发送</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 手机 Tab 4: 我的个人信息 (C端常规沉淀 + 星盘MBTI + 签文夹) -->
+              <div id="p-tab-profile" class="phone-tab-page">
+                <div class="card card-gold" id="bossProfileHeader"></div>
+                <div class="card">
+                  <div class="section-title"><span>🌟 立体人格画像标签墙</span></div>
+                  <div id="profilePersonaCloud"></div>
+                </div>
+                <div class="card">
+                  <div class="section-title">
+                    <span>📜 我的塔罗灵魂签文收藏夹</span>
+                    <span style="font-size:11px;color:var(--gold);">结单自动沉淀</span>
+                  </div>
+                  <div id="savedSignCardsList"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 手机底部四栏导航 -->
+            <nav class="phone-nav">
+              <button class="phone-nav-btn active" data-ptab="p-tab-explore">
+                <span class="nav-icon">🔮</span>
+                <span>探索·牌桌</span>
+              </button>
+              <button class="phone-nav-btn" data-ptab="p-tab-ai">
+                <span class="nav-icon">✨</span>
+                <span>我的AI</span>
+              </button>
+              <button class="phone-nav-btn" data-ptab="p-tab-msg">
+                <span class="nav-icon">💬</span>
+                <span>消息中心</span>
+                <span class="unread-badge" id="totalUnreadBadge">1</span>
+              </button>
+              <button class="phone-nav-btn" data-ptab="p-tab-profile">
+                <span class="nav-icon">👤</span>
+                <span>个人信息</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 中间双端实时同步桥接器 ========== -->
+      <div class="sync-bridge">
+        <div class="bridge-arrows">⇄</div>
+        <div class="bridge-pill" id="syncBridgeLabel">双端实时联动中</div>
+      </div>
+
+      <!-- ========== 右屏：塔罗陪玩师视角（全流程 AI Copilot 工作台） ========== -->
+      <div class="workbench-shell">
+        <div class="workbench-header">
+          <div class="wb-title-group">
+            <span style="font-size:20px;">🎧</span>
+            <div>
+              <div style="font-size:15px;font-weight:700;">塔罗师 / 陪玩师视角 · AI Copilot 智能工作台</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">当前登录达人：星月（声音陪玩转型塔罗师 · 擅长情感复合/星盘心理）</div>
+            </div>
+          </div>
+          <span class="wb-badge" id="wbLiveStatus">🟢 正在服务：陆沉 (VIP 5)</span>
+        </div>
+
+        <div class="wb-tabs">
+          <button class="wb-tab active" data-wbtab="wb-copilot">⚡ 实时接单 Copilot</button>
+          <button class="wb-tab" data-wbtab="wb-crm">👥 用户档案 (已有+推荐池)</button>
+          <button class="wb-tab" data-wbtab="wb-todos">📅 待办事项 (排班+回访)</button>
+          <button class="wb-tab" data-wbtab="wb-kb">📚 知识体系 (RAG) & AI助手</button>
+          <button class="wb-tab" data-wbtab="wb-method">🏆 个人方法论沉淀</button>
+        </div>
+
+        <div class="wb-body workbench-body">
+          <!-- 工作台 Tab 1: 实时接单 AI 提词器 (补齐闭环核心交付态) -->
+          <div id="wb-copilot" class="wb-page active">
+            <!-- 接单前10秒速览卡 -->
+            <div class="card card-gold" id="preCallBriefCard"></div>
+
+            <!-- 牌局镜像与流派切换 -->
+            <div class="card">
+              <div class="section-title">
+                <span>🃏 老板牌桌实时镜像 & AI 口播提词器</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="topic-pill active" id="styleGentleBtn" onclick="App.setCopilotStyle('gentle')">🌸 温柔疗愈姐姐风</button>
+                  <button class="topic-pill" id="styleDirectBtn" onclick="App.setCopilotStyle('direct')">🔥 清醒直球御姐风</button>
+                </div>
+              </div>
+
+              <div id="copilotMirrorStatus" style="font-size:12.5px;color:var(--text-muted);padding:10px 0;">
+                等待左侧老板在牌桌抽取塔罗牌（或点击上方剧本按钮「② 老板同屏抽3张牌」）...
+              </div>
+
+              <div id="copilotOutputArea" style="display:none;margin-top:8px;">
+                <div id="copilotRagBadges" style="margin-bottom:10px;"></div>
+
+                <div class="copilot-script-box">
+                  <div class="script-step-header">
+                    <span>① 【开口 30 秒共情冷读话术】（直接照念立住“好准”人设）</span>
+                    <span class="tag tag-emerald">防踩雷已校验</span>
+                  </div>
+                  <div class="script-content" id="scriptColdRead"></div>
+                </div>
+
+                <div class="copilot-script-box">
+                  <div class="script-step-header">
+                    <span>② 【RAG 牌阵串联白话解读】（过去 → 现在 → 未来因果链）</span>
+                    <span class="tag tag-purple">结构化牌义耦合</span>
+                  </div>
+                  <div class="script-content" id="scriptReading"></div>
+                </div>
+
+                <div class="copilot-script-box upsell">
+                  <div class="script-step-header">
+                    <span style="color:var(--pink);">③ 【商业化悬念促单 / 续单钩子】（拉升单局 ARPU）</span>
+                    <span class="tag tag-gold">高转化时机</span>
+                  </div>
+                  <div class="script-content" id="scriptUpsell"></div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+                  <button class="btn btn-ghost" onclick="App.switchGlobalView('view-architect')">🔍 查看本条生成的底层 Prompt & RAG</button>
+                  <button class="btn btn-gold" id="finishOrderBtn" onclick="App.completeOrderAndArchive()">✅ 完成本单服务 · AI 自动沉淀百字档案与回访待办</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 工作台 Tab 2: 用户档案 (已有用户100字提炼 + 近7日活跃推荐池滴滴) -->
+          <div id="wb-crm" class="wb-page">
+            <div class="card card-gold">
+              <div class="section-title">
+                <span>🎯 推荐用户池（近 7 日活跃筛选 → 技能兴趣过滤 → 核心问题相似度匹配）</span>
+                <span class="tag tag-gold">支持轻量窗口“滴滴”破冰</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--text-muted);margin-bottom:10px;">
+                <span>1️⃣ 近7日活跃池：<strong>1,420人</strong></span> →
+                <span>2️⃣ 塔罗/星盘/心理兴趣筛选：<strong>318人</strong></span> →
+                <span>3️⃣ 擅长领域余弦相似度 &gt;88% 入池：<strong style="color:var(--gold);" id="recCountLabel">2人</strong></span>
+              </div>
+              <div id="recommendedList"></div>
+            </div>
+
+            <div class="section-title" style="margin-top:14px;">
+              <span>🗂️ 已有用户档案（每位已服务老板 ~100 字精准提炼：核心问题 / 沟通反馈与态度 / 付费意愿）</span>
+            </div>
+            <div id="existingBossList"></div>
+          </div>
+
+          <!-- 工作台 Tab 3: 待办事项 (今日排班4要素 + 聊天小事件回访 + 定期建议追踪) -->
+          <div id="wb-todos" class="wb-page">
+            <div class="card card-gold">
+              <div class="section-title">
+                <span>🔔 AI 小事件回访提示 & 建议执行定期追踪</span>
+                <span class="tag tag-purple">点击一键发消息至左侧老板端</span>
+              </div>
+              <div id="eventRemindersList"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <span>🕒 今日待服务用户排班（几点 / 核心关注点 / 过往共识 / 今日重点关注）</span>
+              </div>
+              <div id="todayScheduleList"></div>
+            </div>
+          </div>
+
+          <!-- 工作台 Tab 4: 知识体系 (RAG建库打标) & 陪玩师专属 AI 速查助手 -->
+          <div id="wb-kb" class="wb-page">
+            <div class="card card-gold">
+              <div class="section-title">
+                <span>🤖 陪玩师专属 AI 快速沟通指引助手</span>
+                <span class="tag tag-emerald">秒查刁钻问题高情商回法</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <button class="topic-pill" onclick="App.quickAskKb('老板问抽到逆位牌是不是复合彻底没戏了，怎么高情商接话？')">💡 逆位牌怎么接话不冷场？</button>
+                <button class="topic-pill" onclick="App.quickAskKb('引导解锁第4张底牌时老板犹豫嫌贵，怎么以退为进保复购？')">💡 老板嫌解锁底牌贵怎么回？</button>
+              </div>
+              <div class="input-row">
+                <input id="kbHelperInput" class="text-input" placeholder="输入连麦突发问题或想查的牌阵档案..." />
+                <button class="btn btn-gold" onclick="App.askKbHelper()">AI 速查</button>
+              </div>
+              <div id="kbHelperAnswer" style="display:none;margin-top:10px;padding:10px 12px;background:rgba(12,15,30,0.85);border-radius:9px;font-size:12.5px;border-left:3px solid var(--emerald);"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <span>📚 结构化知识体系（多维索引打标 RAG 库：塔罗 / 星盘心理 / 高情商话术 / 五行能量）</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" id="kbCategoryBar">
+                <button class="topic-pill active" data-kbcat="ALL">全部索引</button>
+                <button class="topic-pill" data-kbcat="塔罗牌义切片">塔罗牌义切片</button>
+                <button class="topic-pill" data-kbcat="星座/MBTI心理">星座/MBTI心理</button>
+                <button class="topic-pill" data-kbcat="高情商实战话术">高情商实战话术</button>
+                <button class="topic-pill" data-kbcat="五行/能量互补">五行/能量互补</button>
+              </div>
+              <div id="kbCardsContainer"></div>
+            </div>
+          </div>
+
+          <!-- 工作台 Tab 5: 个人方法论沉淀与可视化 -->
+          <div id="wb-method" class="wb-page">
+            <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:12px;">
+              <div class="card">
+                <div class="section-title"><span>📊 我的方法论能力象限可视化</span></div>
+                <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;">基于你近 30 场占卜连麦的咨询节奏与客户正向反馈自动生成：</p>
+                <div id="methodMetricsList"></div>
+              </div>
+              <div class="card card-gold">
+                <div class="section-title">
+                  <span>✨ 我的专属解牌心法与方法论库</span>
+                  <span class="tag tag-emerald" id="sopCountBadge">🔒 仅本人可见 · 2 套心法</span>
+                </div>
+                <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;">AI 根据你自己的历史优质案例自动复盘提炼，沉淀为你个人的独家咨询方法论（私密加密存储，仅在你的个人 Copilot 中调用）：</p>
+                <div id="methodPlaybooksList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 视图 03：AI 架构透视 (Prompt / RAG / Eval) ==================== -->
+  <section id="view-architect" class="view-section">
+    <div class="blueprint-hero" style="padding:16px 20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <span class="tag tag-purple">PM 技术深度透视面板（对应 JD：Prompt设计 / 知识体系RAG / 生成质量评估标准）</span>
+          <h3 id="traceSceneTitle" style="font-size:18px;margin-top:4px;">实时追踪快照</h3>
+        </div>
+        <span class="tag tag-emerald" id="traceModeBadge">引擎状态</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;">
+      <div class="card">
+        <div class="section-title"><span>📝 当前激活的 System Prompt（反 AI 爹味 & 口播结构化思维链 CoT）</span></div>
+        <div class="code-block" id="tracePromptBox"></div>
+      </div>
+
+      <div>
+        <div class="card card-gold">
+          <div class="section-title"><span>🎯 结构化 RAG 知识召回 & 100字长期记忆注入 (Context Payload)</span></div>
+          <div id="traceRagList" style="margin-bottom:10px;"></div>
+          <div style="font-size:11.5px;color:var(--gold);margin-bottom:4px;">注入的老板 100 字记忆摘要：</div>
+          <div class="code-block" id="traceMemoryBox" style="max-height:95px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>🛡️ 生成质量评估标准 (LLM Eval Scorecard)</span></div>
+          <div id="traceEvalBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Key 配置模态框 -->
+  <div class="modal-mask" id="apiModal">
+    <div class="modal-box">
+      <div class="section-title">
+        <span style="font-size:16px;">⚙️ AI 引擎配置（支持免 Key 演示或直连真实大模型）</span>
+        <button class="btn btn-ghost" style="padding:3px 8px;" onclick="App.closeApiModal()">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+        默认已启用<strong>内置动态语义合成流式引擎</strong>（零配置即可流畅完成全部线上面试演示，绝不翻车）。如需现场连接真实大模型推理，填入任意 OpenAI 兼容接口（如 DeepSeek / 通义千问 / Kimi / GPT）即可：
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label style="font-size:11.5px;color:var(--text-muted);">API Endpoint (Chat Completions URL)</label>
+          <input id="cfgBaseUrl" class="text-input" style="width:100%;margin-top:4px;" />
+        </div>
+        <div>
+          <label style="font-size:11.5px;color:var(--text-muted);">Model Name (如 deepseek-chat / qwen-plus / gpt-4o-mini)</label>
+          <input id="cfgModel" class="text-input" style="width:100%;margin-top:4px;" />
+        </div>
+        <div>
+          <label style="font-size:11.5px;color:var(--text-muted);">API Key（留空则使用内置免配置流式合成引擎）</label>
+          <input id="cfgApiKey" type="password" class="text-input" style="width:100%;margin-top:4px;" placeholder="sk-..." />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button class="btn btn-ghost" onclick="App.clearApiConfig()">恢复免 Key 演示模式</button>
+          <button class="btn btn-gold" onclick="App.saveApiConfig()">保存并生效</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局联动提示 Toast -->
+  <div class="toast" id="globalToast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

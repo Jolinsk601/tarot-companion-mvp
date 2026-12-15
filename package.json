@@ -1,0 +1,8 @@
+{
+  "name": "tarot-companion-mvp",
+  "version": "1.0.0",
+  "description": "星语灵犀 · AI × 塔罗陪玩双边商业闭环可交互原型 (老板视角 + 陪玩师 AI Copilot 工作台)",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
